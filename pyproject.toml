@@ -1,0 +1,36 @@
+[project]
+name = "pope-stuff"
+version = "0.1.0"
+description = "Vatican Museums self-guided tour — static, offline-first PWA."
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "markdown-it-py>=3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "rich>=13.0",
+    "ruff>=0.6",
+]
+
+# Application (no installable package). Scripts at repo root — invoked as
+# `uv run python build.py` and `uv run python validate.py`.
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
